@@ -87,7 +87,7 @@ For each UI interaction an ActionEvent is logged to the console and to an intera
 
 Since the `asi.xml` only hosts static content, there is no real-time interaction possible in this demo. The demo should only show the usage of the library, and serve as a starting point for integration with the MPEG-H UI manager.
 
-For a real integration, the `AudioSceneConfig` should be provided and updated by a MPEG-H UI Manager instance, which should also receive the generated `ActionEvent XML message` directly, in order to update the scene for the MPEG-H decoder instance and the `asi.xml`.
+For a real integration, the `AudioSceneConfig` should be provided and updated by an MPEG-H UI Manager instance, which should also receive the generated `ActionEvent XML message` directly, in order to update the scene for the MPEG-H decoder instance and the `asi.xml`.
 
 An overview is as shown in the following diagram:
 

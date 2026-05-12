@@ -24,18 +24,43 @@ The Extended Theme also gives access to all available interactivity controls of 
 **1. Experience**
 
 The active preset can be changed using the leftmost button, which is displaying the currently active preset.
+A selection of a preset resets that preset to its default state.
  
 **2. Language / Commentary**
 
 Controls of the most important switchable group for exclusive audio element selection (e.g. picking a language) are available in the second submenu ("Language" or "Commentary" selection, based on the audio scene content).
+The menu will show language selection options, if the currently selected preset has switchable elements of content kinds
+ - "2" (dialogue), 
+ - "7" (voiceover), 
+ - "8" (spokensubtitle), 
+ - "9" (audiodescription/visually impaired) or
+ - "11" (hearing impaired).
+
+In language selection mode, by default the languages will be displayed as endonyms (e.g. "English", "Deutsch", "Português").
+
+To display them in the current language of the user interface, call `viewManager.updateViewParam("useLanguageEndonyms", false)`.
+The menu will show commentary selection options, if the currently selected preset has switchable elements of content kind "10" (commentary), 
+and no switchable elements of content kinds 2, 7, 8, 9 or 11. In commentary mode, the labels of the elements will be used.
+
+In both modes the last selected language via this submenu 2 will be made persistent between preset changes,
+if the same language is not contained twice in the current selection.
+If you wish to deactivate that language persistency, call `viewManager.updateViewParam("languagePersistency", false)`.
 
 **3. Voice accessibility / Music mix**
+Prominence controls for the most important audio elements (which are available for user interactivity) are rendered in this menu. In the first mode ("Voice Accessibility"), the controls will be available for all prominence controls of the current audio scene of the following content kinds:
+ - "2" (dialogue), 
+ - "7" (voiceover), 
+ - "8" (spokensubtitle), 
+ - "9" (audiodescription/visually impaired),
+ - "10" (commentary) or
+ - "11" (hearing impaired).
 
-Prominence controls for the most important audio elements are made available in the third submenu ("Voice accessibility" or "Music mix").
+The second mode ("Music Mix") will be activated if the first mode would yield an empty menu. This mode displays all prominence controls for elements of content kind "3" (music) under the title "Music mix".
 
 **4. Advanced menu**
 
-All selection, position and prominence controls and a reset button are available via the Advanced menu using the rightmost button.
+All available selection, position and prominence controls and a reset button are available via the Advanced menu using the rightmost button.
+This menu is available if the currently active preset has any interactivity.
 
 
 ## UI Examples
@@ -55,9 +80,12 @@ All selection, position and prominence controls and a reset button are available
 |![](extended_example2_5.png) |![](extended_example3_5.png) |![](extended_example4_4.png)
 
 </details>
+
 The currently active element is marked with a white dot.
-The extended theme can be operated via a pointing device or via key navigation.
-The currently highlighted element (in case of key navigation) is marked with a black background and a white shadow.
+The extended theme can be operated using a pointing device or via keyboard / remote navigation.
+It is not recommended to use both pointer and keyboard / remote navigation at the same time.
+The currently highlighted element by the key navigation is marked with a black background and a shadow.
+The parent button of the currently opened menu is marked in dark grey.
 
 # Customization
 The themes are highly customizable, both in CSS style, language and in their logical layout. 
@@ -85,7 +113,7 @@ The function viewManager.updateViewParam("preferredLabelLanguages", browserLangs
 overrides the current preferred language stack of the MPEG-H Browser UI, and supports an array of BCP47 primary tags as input (e.g. ["en", "fr"] would mean - first preference: English, second preference: French).
 
 
-The first label of the Audio Scene that has the best match with the language stack will be used in the UI.
+The first label of the audio scene that has the best match with the language stack will be used in the UI.
 Also, Theme UI Labels can also be customized. 
 
 
@@ -121,23 +149,28 @@ An example is included in apps/xml-demo/customLabels.json.
 ### Basic & Extended Theme
 ```
 // update preferred languages
-browserLangs: string[]
-viewManager.updateViewParam("preferredLabelLanguages", browserLangs)
-// update preferred languages
-customLabels:
-viewManager.updateViewParam("updateCustomLabels", customLabels)
-viewManager.updateViewParam("overrideCustomLabels", customLabels)
+// browserLangs: string[]
+viewManager.updateViewParam("preferredLabelLanguages", browserLangs);
+// update custom labels
+// customLabels: Record<string, Record<string, string>>
+viewManager.updateViewParam("updateCustomLabels", customLabels);
+viewManager.updateViewParam("overrideCustomLabels", customLabels);
 ```
 ### Extended Theme
+Whether to keep the language setting (using the second submenu) persistent, when switching presets:
+```
+// useLanguagePersistency: bool
+viewManager.updateViewParam("languagePersistency", useLanguagePersistency);
+```
 When displaying language names based on language tags, display an endonym if possible (= Language name in the Language it represents).
 ```
-useEndonyms: bool
+// useEndonyms: bool
 viewManager.updateViewParam("useLanguageEndonyms", useEndonyms);
 ```
 Change the preferred Kinds of Audio Elements and Audio Element Selections that should be available in the second and third menu:
 ```
-preferredKindsStack: [string,KindM[],KindM[]?][];
+// preferredKindsStack: [string,KindM[],KindM[]?][];
 // update preferred kinds for 2nd and 3rd submenu
-viewManager.updateViewParam("kindFiltersElementSelections", preferredKindsStack)
-viewManager.updateViewParam("kindFiltersProminence", preferredKindsStack)#
+viewManager.updateViewParam("kindFiltersElementSelections", preferredKindsStack);
+viewManager.updateViewParam("kindFiltersProminence", preferredKindsStack);
 ```

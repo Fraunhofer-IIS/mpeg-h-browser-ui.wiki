@@ -3,7 +3,9 @@
 
 The Fraunhofer IIS MPEG-H Browser UI (**mpeg-h-browser-ui**) is a software component for rendering advanced user interfaces for the MPEG-H Audio standard as defined in [ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html). Multiple customizable UI themes are provided, making the personalization features of MPEG-H Audio experienceable in modern browser environments.
 
-This repository contains a starting point in how to integrate the **mpeg-h-browser-ui** with the MPEG-H UI Manager. Details: [XML-Demo](XML-Demo)
+# Quick Start
+This repository contains a starting point in how to integrate the **mpeg-h-browser-ui** with the MPEG-H UI Manager, see [XML-Demo](XML-Demo),
+and a integration guide for integration into an Android™ application, see [App-Integration](App-Integration).
 
 Please visit [www.mpegh.com](https://mpegh.com) to learn more about MPEG-H Audio.
 
@@ -22,7 +24,7 @@ You need to have [git](https://git-scm.com/), [Node.js](https://nodejs.org/) (ve
 
 **mpeg-h-browser-ui** uses [pnpm](https://pnpm.io/) with [webpack](https://webpack.js.org/) (version \>= 5.90.1), to bundle the code together with style and vector graphics in compact .js files. Webpack and other dependencies will be automatically installed during the build process. For a list of all dependencies, please consult the package.json file(s).
 
-# Build process instructions
+# Build Process Instructions
 
 1. Clone the project.
 
@@ -50,7 +52,7 @@ You need to have [git](https://git-scm.com/), [Node.js](https://nodejs.org/) (ve
 
 Afterwards, the generated .js files can be found in ./ui-renderer/dist/web/
 
-After the initial build, the command
+The command
 
 ```
 $ pnpm build:libs_to_apps
@@ -58,11 +60,52 @@ $ pnpm build:libs_to_apps
 
 can be used, to automatically copy all updated built code to the lib folders of all example demo pages.
 
-# Example page
+# Examples
 
-This repository provides the following demo example page as an example integration of the **mpeg-h-browser-ui**:
+This repository provides the following demo example pages as an example integration of the **mpeg-h-browser-ui**:
 
 **Fraunhofer IIS MPEG-H Browser UI XML Demo** - For further details, see [XML-Demo](XML-Demo).
+
+**Fraunhofer IIS MPEG-H Browser UI REST Demo** - For further details, see [REST-Demo](REST-Demo).
+
+**Fraunhofer IIS MPEG-H Browser UI WL-App Demo** - For further details, see [WL-App-Demo](WL-App-Demo).
+
+# Integration Guide
+
+For a detailed guide on how to integrate the MPEG-H Browser UI into an Android™ application, see [App-Integration](App-Integration).
+
+# Structure of the MPEG-H Browser UI Codebase
+
+In order to customize the MPEG-H Browser UI, an overview of its codebase structure is given in the following.
+The MPEG-H Browser UI consists of the MPEG-H Browser UI Core Library and the MPEG-H Browser UI Renderer to render a given audio scene configuration using a specific rendering theme. 
+
+The implementation follows an MVVM pattern (Model-View-ViewModel). 
+
+**Class diagram** visualizing the structure (not fully complete):
+
+![Class diagram of the MPEG-H Browser UI](classdiagram_mpeghbrowserui.png)
+
+All Models are contained in the core library, all ViewModels and Views are contained in the ui renderer library.
+
+The Core library provides...
+
+* Model classes (Data Domain, composite structure), 
+* SceneRepository (Connection layer e.g. XmlSceneRepository to the MPEG-H UI manager)
+* Utility classes, e.g. conversion of ISO639 / BCP47 language tags.
+
+
+The UI Renderer library provides...
+
+* The ViewModel implementation (similar composite structure to the Model classes, provides concrete methods for use in Views and propagates Events);
+* An abstract definition of a View (base for developing a theme)
+* concrete View implementations:
+* "Basic" Theme, providing a basic UI with no submenus
+* "Extended" Theme, providing a UI with a "menu-bar" that has shortcuts to the most relevant settings.
+
+
+The code is structured in folders as shown in the following diagram:
+
+![Structure of the MPEG-H Browser UI code base](codebase_structure.png)
 
 # Contributing
 
@@ -78,9 +121,12 @@ Contributions may be done through a pull request to the upstream repository.
 - [www.mpegh.com](https://mpegh.com)
 - [Fraunhofer IIS MPEG-H Audio](https://www.iis.fraunhofer.de/en/ff/amm/broadcast-streaming/mpegh.html)
 
+# Attributions
+Android is a trademark of Google LLC.
+
 # License
 
-Please see the [license.txt](https://github.com/Fraunhofer-IIS/mpeg-h-browser-ui/blob/main/license.txt) file for the terms of use that apply to the software in this repository.
+Please see the [LICENSE.txt](https://github.com/Fraunhofer-IIS/mpeg-h-browser-ui/blob/main/LICENSE.txt) file for the terms of use that apply to the software in this repository.
 
 Fraunhofer supports the development of MPEG-H products and services by offering additional software, documentation, and technical advice. In addition, it operates the MPEG-H Trademark Program to ease interoperability testing of end-products. Please visit [www.mpegh.com](https://mpegh.com) for more information.
 
