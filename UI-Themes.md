@@ -100,7 +100,7 @@ An example custom stylesheet is available in apps/xml-demo/customStyles.css.
 |![](basic_example2.png)|![](basic_example2_custom.png)
 |![](extended_example2_4.png)|![](extended_example2_4_custom.png)
 
-## Language Settings & i18n
+## Language Settings & Internationalization (i18n)
 To setup preferred languages, which are used for both UI themes, the following example shows how to grab the preferred languages from the browser settings and apply them to the currently active Theme of the MPEG-H Browser UI. 
 ```
 let browserLangs = navigator.languages;
@@ -144,7 +144,7 @@ customLabels must be a dictionary, each key corresponds to a specific UI Label, 
 An example is included in apps/xml-demo/customLabels.json.
 
 
-## All customization options available via the viewmanager
+## All Customization Options Available via the Viewmanager
 
 ### Basic & Extended Theme
 ```
@@ -169,8 +169,60 @@ viewManager.updateViewParam("useLanguageEndonyms", useEndonyms);
 ```
 Change the preferred Kinds of Audio Elements and Audio Element Selections that should be available in the second and third menu:
 ```
-// preferredKindsStack: [string,KindM[],KindM[]?][];
-// update preferred kinds for 2nd and 3rd submenu
+// kindFiltersElementSelections: [string,KindM[],KindM[]?][];
+// kindFiltersProminence: [string,KindM[],KindM[]?][];
+// Descending priority filters, matching specific content kinds.
+// The first tuple yielding a match (see example below) will be used.
+// structure of each tuple: 
+// [0]: string - name
+// [1]: KindM[] - Required array of kinds to search for. Search for audio elements of these kinds in the current preselection
+// [2]: (optional) KindM[] - Optional array, append audio elements of these kinds to matches if some were found previously (not used in the following example)
+
+// update preferred kinds for 2nd and 3rd submenu (selection and prominences)
+kindFiltersElementSelections = [
+  // first prio: language (displays languages)
+  [
+    "language",
+    [
+      new KindM("2", "mae_contentKind"), // dialogue
+      new KindM("7", "mae_contentKind"), // voiceover
+      new KindM("8", "mae_contentKind"), // spokensubtitle
+      new KindM("9", "mae_contentKind"), // audiodescription/visually impaired
+      new KindM("11", "mae_contentKind"), // hearing impaired
+    ],
+  ],
+  // second prio: commentary (displays labels)
+  [
+    "commentary",
+    [
+      new KindM("10", "mae_contentKind"), // commentary
+    ],
+  ],
+]
+kindFiltersProminence = [
+  // first prio: voice accessibility
+  [
+    "voice_accessibility",
+    [
+      new KindM("2", "mae_contentKind"), // dialogue
+      new KindM("7", "mae_contentKind"), // voiceover
+      new KindM("8", "mae_contentKind"), // spokensubtitle
+      new KindM("9", "mae_contentKind"), // audiodescription/visually impaired
+      new KindM("10", "mae_contentKind"), // commentary
+      new KindM("11", "mae_contentKind"), // hearing impaired
+    ],
+  ],
+  // second prio: music
+  [
+    "music",
+    [
+      new KindM("3", "mae_contentKind"), // music
+    ],
+  ],
+]
 viewManager.updateViewParam("kindFiltersElementSelections", preferredKindsStack);
 viewManager.updateViewParam("kindFiltersProminence", preferredKindsStack);
 ```
+
+The selection menu will display elements of content kinds 2,7,8,9 and 11 in language mode (show languages in menu). If none of these are found, it will display elements of content kind 10 in commentary mode (show labels in menu).
+The prominence menu will display sliders of elements of content kinds 2,7,8,9,10 and 11 in voice accessibility mode. If none of these are found, it will display elements of kind 3 in music mode.
