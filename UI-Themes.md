@@ -3,11 +3,11 @@ Basic Theme |  Extended Theme
 -------------------------|-------------------------
 ![](basic_example2.png)  |  ![](extended_example2_2.png)
 
-Multiple UI Themes that can be customized in a large extent are provided. These themes support user interactivity with presets, audio element selections, prominence, azimuth and elevation control.
+Multiple UI Themes that can be customized in a large extent are provided. These themes support user interactivity with presets, audio element selections, prominence, azimuth and elevation control, and a reset button of the audio scene.
 
 # Basic Theme
 The Basic Theme displays all the currently available controls on one responsive and scrollable page.
-Navigation and interaction is possible with the mouse or the keyboard in 4 directions (default: arrow keys).
+Navigation and interaction is possible with the mouse or the keyboard in 4 directions + selection.
 
 ## UI Examples
 Example Scene 1 | Example Scene 2 | Example Scene 3 | Example Scene 4
@@ -59,8 +59,13 @@ The second mode ("Music Mix") will be activated if the first mode would yield an
 
 **4. Advanced menu**
 
-All available selection, position and prominence controls and a reset button are available via the Advanced menu using the rightmost button.
+All available selection, position and prominence controls are available via the Advanced menu using the advanced menu button.
 This menu is available if the currently active preset has any interactivity.
+
+**5. Reset button**
+
+The reset button is directly available in the menu bar since release 2.3.0.
+The rightmost button resets the whole audio scene to the default state.
 
 
 ## UI Examples
@@ -74,8 +79,8 @@ This menu is available if the currently active preset has any interactivity.
 | Example Scene 2 | Example Scene 3 | Example Scene 4
 |-------------------------|-------------------------|-------------------------
 |![](extended_example2_1.png) |![](extended_example3_1.png) |![](extended_example4_1.png)
-|![](extended_example2_3.png) |![](extended_example3_2.png) |![](extended_example4_2.png)
-|![](extended_example2_2.png) |![](extended_example3_3.png) |
+|![](extended_example2_2.png) |![](extended_example3_2.png) |![](extended_example4_2.png)
+|![](extended_example2_3.png) |![](extended_example3_3.png) |
 |![](extended_example2_4.png) |![](extended_example3_4.png) |![](extended_example4_3.png)
 |![](extended_example2_5.png) |![](extended_example3_5.png) |![](extended_example4_4.png)
 
