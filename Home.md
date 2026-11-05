@@ -3,6 +3,8 @@
 
 The Fraunhofer IIS MPEG-H Browser UI (**mpeg-h-browser-ui**) is a software component for rendering advanced user interfaces for the MPEG-H Audio standard as defined in [ISO/IEC 23008-3:2022](https://www.iso.org/standard/83525.html). Multiple customizable UI themes are provided, making the personalization features of MPEG-H Audio experienceable in modern browser environments.
 
+For an overview of the complete MPEG-H Audio receiver ecosystem, see the [MPEG-H Audio Wiki](https://github.com/Fraunhofer-IIS/mpeg-h-audio/wiki).
+
 # Quick Start
 This repository contains a starting point in how to integrate the **mpeg-h-browser-ui** with the MPEG-H UI Manager, see [XML-Demo](XML-Demo),
 and a integration guide for integration into an Android™ application, see [App-Integration](App-Integration).
